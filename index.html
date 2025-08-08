@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Interactive ToDo App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 min-h-screen font-sans antialiased">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <header class="mb-12 text-center">
+            <h1 class="text-4xl font-bold text-indigo-600 mb-2">Task Flow</h1>
+            <p class="text-gray-600">Your interactive productivity companion</p>
+            
+            <!-- Progress Section -->
+            <div class="mt-8 bg-white rounded-lg shadow p-6 mb-8 fade-in">
+                <div class="flex justify-between items-center mb-2">
+                    <h3 class="text-lg font-semibold text-gray-700">Daily Progress</h3>
+                    <span id="progress-percent" class="text-indigo-600 font-bold">0%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-4">
+                    <div id="progress-bar" class="progress-bar h-4 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500" style="width: 0%"></div>
+                </div>
+                <div class="flex justify-between mt-4 text-sm text-gray-500">
+                    <span id="tasks-completed">0 completed</span>
+                    <span id="tasks-total">0 total</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Task Input -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-8 fade-in">
+                <div class="flex">
+                    <input 
+                        id="task-input"
+                        type="text" 
+                        placeholder="What needs to be done?" 
+                        class="flex-grow px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+                    />
+                    <button 
+                        id="add-task-btn"
+                        class="ml-4 px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors duration-200 flex items-center floating-btn"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                        Add
+                    </button>
+                </div>
+            </div>
+
+            <!-- Task Filters -->
+            <div class="flex justify-center mb-6 fade-in">
+                <div class="inline-flex rounded-md shadow-sm" role="group">
+                    <button id="filter-all" type="button" class="filter-btn px-4 py-2 text-sm font-medium rounded-l-lg border border-gray-200 bg-indigo-600 text-white hover:bg-indigo-500 transition-colors">
+                        All Tasks
+                    </button>
+                    <button id="filter-active" type="button" class="filter-btn px-4 py-2 text-sm font-medium border-t border-b border-gray-200 bg-white text-gray-700 hover:bg-indigo-500 transition-colors">
+                        Active
+                    </button>
+                    <button id="filter-completed" type="button" class="filter-btn px-4 py-2 text-sm font-medium rounded-r-lg border border-gray-200 bg-white text-gray-700 hover:bg-indigo-500 transition-colors">
+                        Completed
+                    </button>
+                </div>
+            </div>
+
+            <!-- Task List -->
+            <div id="task-list" class="space-y-3 fade-in">
+                <!-- Tasks will be added here dynamically -->
+                <div class="text-center py-10 text-gray-400" id="empty-message">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                    <p>No tasks yet. Add your first task!</p>
+                </div>
+            </div>
+
+            <!-- Clear Completed Button -->
+            <div id="clear-completed-container" class="text-center mt-8 fade-in" style="display: none;">
+                <button id="clear-completed" class="px-4 py-2 text-sm text-gray-500 hover:text-gray-700 transition-colors border border-gray-300 rounded-lg hover:bg-gray-50">
+                    Clear Completed
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
